@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: Configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["-S", ".", "-B", "build"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CMake: Build",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "build"],
+      "group": "build",
+      "problemMatcher": ["$gcc"],
+      "dependsOn": "CMake: Configure"
+    },
+    {
+      "label": "Run C sample",
+      "type": "shell",
+      "command": "./run-c.sh",
+      "group": "none",
+      "problemMatcher": []
+    },
+    {
+      "label": "Codex: Help",
+      "type": "shell",
+      "command": "./codex-agent.sh",
+      "args": ["help"],
+      "group": "none",
+      "problemMatcher": []
+    }
+  ]
+}

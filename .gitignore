@@ -1,0 +1,8 @@
+# Ignore CMake build output
+/build/
+
+# Temporary files
+*.o
+*.obj
+*.exe
+*.log
