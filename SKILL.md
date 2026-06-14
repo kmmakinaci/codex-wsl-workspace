@@ -1,17 +1,23 @@
 # Workspace Skills
 
-This file documents helpful skills present in or applicable to this workspace.
+This file documents project-local skills and automation patterns useful to maintainers and agents.
 
-## Available skills (summary)
+## Project Skill: PSoC 6 Ethernet Middleware Skeleton
+- Use when working on the C modules that model the PSoC 6 bare-metal Ethernet middleware.
+- Preserve the layered structure: `platform` for EMAC/PHY boundary, `net` for state and config, `app` for TCP echo, `diag` for logging.
+- Keep the host simulation buildable until a real ModusToolbox/PDL/lwIP target project is introduced.
 
-- `project-setup-info-local` — Guides full project scaffolding and setup steps for new projects. Use when creating a new project skeleton.
-- `get-search-view-results` — Retrieves current search results from the VS Code Search view.
-- `agent-customization` — Work with agent/skill customization files (.instructions.md, .agent.md, SKILL.md). Use for saving coding preferences and configuring agent behaviors.
+## Agent Customization
+- Use `AGENTS.md` for shared project context.
+- Use `IMPLEMENTER.md`, `TESTER.md`, or `REVIEWER.md` for task-specific behavior.
+- Keep instructions concise and tied to files, commands, and constraints that exist in this repository.
 
-## How to use
-- Place workspace skill documentation in `SKILL.md` to make it discoverable by maintainers and tooling.
-- For agent customization, follow the `agent-customization` guidance in the agent docs and add `.instructions.md` files per-agent when necessary.
+## Recommended Automation
+- Build: `./build.sh`.
+- Run: `./run-c.sh`.
+- Clean: `./clean.sh`.
+- Whitespace check: `git diff --check`.
 
-## Notes
-- These skills are informational — actual tooling integration depends on IDE extensions and the Codex CLI.
-- Keep `SKILL.md` concise and update when you add new automation patterns or helper scripts.
+## Maintenance Notes
+- Update this file when adding new repeatable workflows, target-porting steps, or validation commands.
+- Avoid documenting IDE or external skills that are not available from this workspace.
