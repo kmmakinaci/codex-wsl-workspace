@@ -1,0 +1,16 @@
+{
+  "cmake.configureOnOpen": false,
+  "cmake.defaultBuildPreset": "default",
+  "cmake.defaultConfigurePreset": "default",
+  "cmake.configureSettings": {
+    "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+  },
+  "terminal.integrated.profiles.windows": {
+    "WSL Ubuntu": {
+      "path": "C:\\Windows\\System32\\wsl.exe",
+      "args": ["-d", "Ubuntu"]
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "WSL Ubuntu",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+}

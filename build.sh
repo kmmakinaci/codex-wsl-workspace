@@ -1,8 +1,9 @@
 #!/bin/bash
 set -e
 
-mkdir -p build
-cmake -S . -B build
-cmake --build build
+build_dir=build
+mkdir -p "${build_dir}"
+cmake -S . -B "${build_dir}" "$@"
+cmake --build "${build_dir}"
 
-echo "Build complete. Run './run-c.sh' or './run-cpp.sh' to execute the sample binaries."
+echo "Build complete. Run './run-c.sh' to execute the sample binary."

@@ -61,10 +61,22 @@ Build the sample project:
 ./build.sh
 ```
 
+To build with a different configuration, pass CMake cache variables:
+
+```bash
+./build.sh -DCMAKE_BUILD_TYPE=Release
+```
+
 Run the sample binary:
 
 ```bash
 ./run-c.sh
+```
+
+Clean the generated build tree:
+
+```bash
+./clean.sh
 ```
 
 The current sample implements a host-buildable skeleton for a PSoC 6 bare-metal
@@ -104,5 +116,9 @@ Example sequence:
 - `.vscode/extensions.json` - Recommended VS Code extensions for C and CMake.
 - `.vscode/tasks.json` - VS Code tasks for building and running the sample binary.
 - `build.sh` - Build helper script.
+- `clean.sh` - Clean helper script for the generated build directory.
 - `run-c.sh` - Run helper script for the sample binary.
+- `CMakePresets.json` - Default CMake configure/build presets for this workspace.
+- `.vscode/settings.json` - Editor settings for WSL, CMake, and C/C++ tooling.
+- `.vscode/launch.json` - Debug launch configuration for the sample binary.
 - `codex-wsl-workspace.code-workspace` - WSL terminal profile configuration.
