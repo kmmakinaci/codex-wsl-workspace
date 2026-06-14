@@ -67,6 +67,20 @@ Run the sample binary:
 ./run-c.sh
 ```
 
+The current sample implements a host-buildable skeleton for a PSoC 6 bare-metal
+Ethernet middleware application:
+
+- `net_manager` owns link/IP state, DHCP-first behavior, and static fallback.
+- `psoc6_ethif` isolates the PSoC 6 PDL EMAC/PHY integration points.
+- `tcp_echo` models the v1 single-client TCP echo service on port `5000`.
+- `net_diag` prints boot, state, echo, and counter diagnostics.
+
+In this WSL workspace, the Ethernet backend is simulated so the project remains
+buildable without ModusToolbox, PDL, lwIP, or target hardware. For a real PSoC 6
+project, replace the bodies in `src/platform/psoc6_ethif.c` with the PDL
+EMAC/PHY implementation and connect `net_manager`/`tcp_echo` to lwIP `NO_SYS=1`
+raw API callbacks.
+
 ## Recommended workflow
 
 1. Open the workspace in VS Code using WSL.
